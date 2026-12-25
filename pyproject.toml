@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pangkeng-denoising"
+version = "0.1.0"
+description = "Four-gate null-misspecification control under multiple testing (Pangkeng Denoising)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "pangkeng123" }]
+keywords = ["multiple testing", "null misspecification", "pre-submission self-check", "research methodology", "reproducibility"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Intended Audience :: Science/Research",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
