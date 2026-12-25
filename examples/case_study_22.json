@@ -1,0 +1,705 @@
+{
+  "case_study": "Four-gate self-audit of 22 shortlisted notes from anthropics/crypto-notes",
+  "source": {
+    "corpus": "anthropics/crypto-notes",
+    "corpus_size": 222,
+    "shortlist_size": 22,
+    "selection": "10 S-tier + 12 A-tier chosen by relevance to the author's own method; not a random sample; no conclusion generalises to the full 222",
+    "published_repository": "https://github.com/pangkeng123/crypto-notes-four-gate-audit",
+    "reports": [
+      "audit_report.html",
+      "g4_addendum.html"
+    ],
+    "positioning": "Self-audit of the author's own shortlist, not an evaluation of the correctness of Anthropic's 222 research notes. Rejections are statements about scope and mechanism fit, not about theorem validity."
+  },
+  "gate_criteria_used_in_this_audit": {
+    "implementation": "pangkeng123/four-gate-audit (companion manuscript + oracle_free_diagnostic.tex)",
+    "G1": "BH-FDR <= 0.05 (BY or max-T in parallel under dependence)",
+    "G2": "Pearson correlation of residual vectors from two random halves, r > 0.20",
+    "G3": "V_norm = sqrt(chi^2/(k-1)) >= V_norm* (calibrated)",
+    "G4": "Mechanism validity against an external yardstick M1-M4",
+    "relation_to_this_package": "Same four-gate skeleton and same G4 principle; G2 statistic, G3 parameterisation and G4 external yardstick differ from the Monte Carlo reference implementation in pangkeng-denoising v0.1.0. These results are a real-world application of the framework, not a line-by-line reproduction by this package."
+  },
+  "external_yardstick": {
+    "M1": "Milk Sad: 57 public weak secp256k1 private keys; zero-byte share 77.2%/77.2%/77.2%/78.9% in bytes 1-4, 50.9% in byte 5, 8.8% in byte 8",
+    "M2": "Derived null q_M vs uniform q: systematic aligned zero-excess; V_diag 5.92/6.10/5.74 vs analytic thresholds 1.07/1.29/1.39; lambda = m n Delta(q', q), m=32, k=256",
+    "M3": "Independent controls: CSPRNG and hashed-address groups were not flagged",
+    "M4": "Object type: static distributional misspecification on a fixed finite sample (n=57) of categorical counts; not an iterative attacker, black-box circuit query, multi-party protocol or CSP"
+  },
+  "summary": {
+    "audited": 22,
+    "G1_pass": 22,
+    "all_four_pass": 3,
+    "stopped_at_G2": 1,
+    "stopped_at_G3": 16,
+    "stopped_at_G4": 2,
+    "out_of_scope_for_V_diag": 19,
+    "g4_addendum_reviewed": 16,
+    "g4_addendum_out_of_scope": 16,
+    "reentered_diagnostic_chain": 0
+  },
+  "notes": [
+    {
+      "id": "000133",
+      "tier": "S",
+      "title": "Statistical Difference is in SZK for all constant thresholds",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000133-statistical-difference-in-szk",
+      "stop": "G3",
+      "verdict": "Out of scope for V_diag; theoretical reference only",
+      "correction": "Earlier landing path withdrawn: polarization solves an SZK reduction, not V_diag's low-SNR regime",
+      "G1": {
+        "status": "pass",
+        "evidence": "Theorem stated; 1170 sample combinations at 0.6/0.4, about 2^54 at 0.51/0.49; Lean proofs for all theorems plus exact-arithmetic verify.py; main theorem independently proved by Hu and Liu"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent across 2, 12 and more noise levels and at 1/2 ± 1/log n; upper and lower bounds agree"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Decides whether the distance between two circuits is at least alpha or at most beta, not whether observed counts c depart from a given null q; V_diag already supplies an analytic detection rate via lambda = m n Delta. Net gain ~0, exponential cost"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "Statistical Difference is in SZK for all constant thresholds",
+        "null_model": "Decision problem on the output distributions of two random circuits C0/C1, whether statistical distance is at least alpha or at most beta; polarization hashes circuit inputs",
+        "conflict_with_M1_M4": "M4 conflict: the audit is not 'choose between two circuits' but 'evaluate observed counts c against a given null q'; M2's Delta(q',q) already has an analytic detection rate lambda = m n Delta in V_diag theorem 2, with no SZK reduction needed",
+        "verdict": "Out of scope — mechanism not isomorphic",
+        "reentry_or_value": "Would require formalizing M as two black-box samplable circuits needing a polynomial-time distance decision; the weak PRNG code is readable directly"
+      }
+    },
+    {
+      "id": "000091",
+      "tier": "S",
+      "title": "Would we see a break coming? Errors in the role of rounds",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000091-monotone-attacks-early-warning",
+      "stop": "G4",
+      "verdict": "Out of scope; retain only the offline stress-test idea",
+      "correction": "Earlier route B premise fails: monotone attacks are not static null misspecification",
+      "G1": {
+        "status": "pass",
+        "evidence": "Two monotonicity conditions plus a splitting early-warning theorem; 2^60-step test warns 16 bits ahead of a 2^178 attack; Lean proofs, Rust implementation and simulations"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent across the test, key exchange and simulation; numerical bounds checked in Lean"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Splitting is runnable and offers a pre-threshold warning when its conditions hold"
+      },
+      "G4": {
+        "status": "pass",
+        "evidence": "Treats misspecification as an iterative attacker progressively reducing noise; Milk Sad is a static distributional misspecification on a fixed weak-PRNG sample, which is not monotone. Mechanism mismatch"
+      }
+    },
+    {
+      "id": "000037",
+      "tier": "S",
+      "title": "Neither dual distance nor expansion makes noisy 3-XOR hard",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000037-dual-distance-not-sufficient",
+      "stop": "PASS",
+      "verdict": "Clears all four gates: counterexample library + parallel rank diagnostic where algebraic structure exists",
+      "correction": "",
+      "G1": {
+        "status": "pass",
+        "evidence": "Two explicit counterexamples plus an oracle-free rank <= flips global test; full Lean proofs and code on the addition table"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Dual-distance and expansion counterexamples point the same way and reinforce each other"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "The rank test complements V_diag's blind spot (aligned low-rank structured misspecification vs aligned scalar drift) and is runnable; the counterexample library directly supports the fourth-gate argument"
+      },
+      "G4": {
+        "status": "pass",
+        "evidence": "Assumptions stated explicitly: canceling rank-1 matrices must be constructible; unresolved noise range 3/16 to 1/2 disclosed"
+      }
+    },
+    {
+      "id": "000188",
+      "tier": "S",
+      "title": "From planted clique to tensor PCA and hypergraphs",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000188-planted-clique-to-tensor-pca",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "Earlier landing path withdrawn: phase-transition language cannot replace an existing analytic detection rate",
+      "G1": {
+        "status": "pass",
+        "evidence": "Two theorems with an explicit chain of reductions (exhaustive sqrt(n) vs efficient n^{3/4})"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent across the graph and hypergraph settings"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Requires planted clique to stay hard close to sqrt(N), with instances above 10^9 bits; gives only conceptual language for separating detection and recovery, no computable m, Delta or sample size; V_diag already has lambda = m n Delta"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "From planted clique to tensor PCA and hypergraphs",
+        "null_model": "Planted clique in a random graph / planted low-rank signal in a random tensor; requires planted clique to stay hard close to sqrt(N)",
+        "conflict_with_M1_M4": "M2+M4 conflict: M's deviation is an aligned excess of zero bytes shared by all 32 positions, one-dimensional and consistent, not a sparse planted clique; instances above 10^9 bits vs n=57 differ by ~7 orders of magnitude; also relies on an unproved hardness conjecture",
+        "verdict": "Out of scope — mechanism not isomorphic, unproved assumption",
+        "reentry_or_value": "Would require reducing weak-PRNG bias to planted clique / tensor PCA plus a finite-sample bound at n=57"
+      }
+    },
+    {
+      "id": "000093",
+      "tier": "S",
+      "title": "No early degree falls in heavily overdetermined random systems over F₂",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000093-no-early-degree-falls",
+      "stop": "G3",
+      "verdict": "Writing template only, not a calibration tool",
+      "correction": "Earlier claim of a portable k/n calibration bound does not hold",
+      "G1": {
+        "status": "pass",
+        "evidence": "Rigorous lower bound: no early degree falls before n^2/(8M); full Lean proofs, code numerical checks and concrete-size bounds (1 - 2^-64)"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent across concrete sizes and MinRank corollaries"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Concerns degree falls in heavily overdetermined random quadratic systems over F2, not chi-square approximation validity for binned counts; usable only as a writing template for how to prove a null expectation, no gain in Delta"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "No early degree falls in heavily overdetermined random systems over F₂",
+        "null_model": "Regularity and first degree fall in heavily overdetermined random quadratic systems over F2 (M >> n)",
+        "conflict_with_M1_M4": "M4 conflict: M observes 57 x 32 byte values (k=256 categorical counts), not a system of F2 polynomial equations; the 'null expectation' concerns different objects (degree-fall timing vs chi-square approximation validity)",
+        "verdict": "Out of scope — mechanism not isomorphic",
+        "reentry_or_value": "Retained only as a writing template for how to prove a null expectation, alongside 000011/000037/000131 at the argumentation layer; not an analysis component"
+      }
+    },
+    {
+      "id": "000011",
+      "tier": "S",
+      "title": "Notes on a design for a Bitcoin cryptography upgrade",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000011-bitcoin-upgrade",
+      "stop": "PASS",
+      "verdict": "Clears all four gates: delivery template for gate 4",
+      "correction": "",
+      "G1": {
+        "status": "pass",
+        "evidence": "Line-by-line mechanism audit of a specific proposal; 156 minimal breaking test vectors, check.sh and a SOUNDNESS.md-style assumption listing, reproducible"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "cover condition, bypassable Tripwire, day-one spendable backup leaf, non-copyable Taproot rules: multiple independent checks converge"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Directly supplies the engineering deliverable format for gate 4 (mechanism-assumption-validity-scope list plus minimal breaking vectors), at controllable cost"
+      },
+      "G4": {
+        "status": "pass",
+        "evidence": "Scope and validity window stated explicitly: targets a specific proposal, changes with Waystone/Tripwire revisions, must not be cited as a current protocol conclusion; same Bitcoin ecosystem as Milk Sad"
+      }
+    },
+    {
+      "id": "000201",
+      "tier": "S",
+      "title": "The limit of Delsarte's linear program, and why binary codes fall short of it",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000201-delsarte-lp-limit",
+      "stop": "G4",
+      "verdict": "Argument clears all four gates; ripple detector does not",
+      "correction": "Earlier proposal to add a ripple test to V_diag is on hold pending a defined high-order constraint",
+      "G1": {
+        "status": "pass",
+        "evidence": "Proves fake histograms satisfying all linear constraints exist and that real codes fall short of the LP bound; full proof and curve comparison"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Fake histogram vs drifting ripples consistent across parameters"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Concept gain holds for arguing that all moment/linear-constraint thresholds are insufficient; a working ripple detector needs definable real-code constraints"
+      },
+      "G4": {
+        "status": "pass",
+        "evidence": "Ripples are tied to distance histograms and inner-product structure; byte categorizations have no corresponding codeword inner-product constraint, so high-order structure is undefined. Mechanism mismatch as a detector"
+      }
+    },
+    {
+      "id": "000210",
+      "tier": "S",
+      "title": "A polynomial inverse theorem for the Gowers U⁴ norm",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000210-gowers-u4-polynomial-inverse",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "Earlier use as a post-detection locator does not hold",
+      "G1": {
+        "status": "pass",
+        "evidence": "Gowers U^4 polynomial inverse theorem with complete proof"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent across the linear and cubic layers"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Exponent constant C > 10^13 and the authors state they provide no efficient method for finding the polynomial; existence only, not a runnable locator"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "A polynomial inverse theorem for the Gowers U⁴ norm",
+        "null_model": "Gowers U^4 norm bias of a bounded function f:{0,1}^n -> C versus cubic polynomial structure",
+        "conflict_with_M1_M4": "M4 conflict: M's deviation is a first-order bias in single-byte marginals (a shift in q_i), whereas U^4 targets higher-order parity / cubic phase correlations; the inverse theorem gives existence only with constant > 10^13",
+        "verdict": "Out of scope — mechanism not isomorphic, non-constructive",
+        "reentry_or_value": "Would require showing q_M's bias appears as cubic phase correlation rather than marginal zero excess"
+      }
+    },
+    {
+      "id": "000130",
+      "tier": "S",
+      "title": "One-way functions rule out approximate obfuscation",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000130-no-approximate-vbb-obfuscation",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "Earlier proposal to split flows into random shares does not hold",
+      "G1": {
+        "status": "pass",
+        "evidence": "51% correctness bound; 6->30->89->100 vs 6->2->0 simulations; random-share splitting construction with proof"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent for any constant above 1/2 and varying batch sizes"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Share splitting requires linear hashes and memoryless circuits; the four gates are serial statistical decision gates whose residual/chi-square statistics are not linear hashes and cannot be split without changing the distribution. Transferable amount = 0"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "One-way functions rule out approximate obfuscation",
+        "null_model": "Linear hashes and memoryless circuits in obfuscation; random-share splitting makes errors die out along a chain (51% correctness gate)",
+        "conflict_with_M1_M4": "M4 conflict: the four gates are serial statistical decision gates passing residual vectors and chi-square / V_diag scalars, not 'a program to obfuscate plus an error flag'; chi-square is quadratic and gates share the same data, so memoryless splitting does not apply",
+        "verdict": "Out of scope — mechanism not isomorphic",
+        "reentry_or_value": "Would require rewriting G1-G4 as memoryless linear-hash circuits and proving additive decomposability of chi-square (currently false)"
+      }
+    },
+    {
+      "id": "000140",
+      "tier": "S",
+      "title": "A proof of the Aaronson–Ambainis conjecture",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000140-aaronson-ambainis-proof",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "Earlier ranked re-checking proposal does not hold",
+      "G1": {
+        "status": "pass",
+        "evidence": "Influence-weight total budget O(T^2); Lean formalization plus a small code test of the key lemma"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent across random-oracle and public-key encryption applications"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Root-cause localization needs O(T^5) query simulation and is stated only for 99% typical inputs; at m=32, k=256, recomputing V_diag once is far cheaper"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "A proof of the Aaronson–Ambainis conjecture",
+        "null_model": "Influence weights of input bits of a Boolean function, total budget O(T^2), oracle query model",
+        "conflict_with_M1_M4": "M4 conflict: M's 'which cells are wrong' is estimation of distribution parameters q_i, not 'which input bit determines a Boolean output'; O(T^5) query simulation costs more than recomputing V_diag once at n=57",
+        "verdict": "Out of scope — mechanism not isomorphic",
+        "reentry_or_value": "Would require encoding q_i as Boolean input bits and relating influence weights to Delta"
+      }
+    },
+    {
+      "id": "000128",
+      "tier": "A",
+      "title": "Lossy trapdoor functions from obfuscation and worst-case hardness",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000128-lossy-tdf-from-io-szk",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "Earlier relevance rationale overturned",
+      "G1": {
+        "status": "pass",
+        "evidence": "Clear theorem (iO + OWF if and only if worst-case SZK hardness), complete proof"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent from the special case to the full SZK reduction"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Assumes perfect correct iO, subexponential PRPs and OWF; no computable interface with V_diag; the earlier entropy-difference match was a verbal association"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "Lossy trapdoor functions from obfuscation and worst-case hardness",
+        "null_model": "Perfectly correct iO + subexponential PRPs + OWF; worst-case SZK hardness if and only if secure lossy trapdoor functions exist",
+        "conflict_with_M1_M4": "M4 + evidence-level conflict: iO has no credible construction; M's audit constructs no trapdoor function and relies on no computational hardness assumption — V_diag is a statistical diagnostic, not a security reduction",
+        "verdict": "Out of scope — mechanism not isomorphic, unlanded assumption",
+        "reentry_or_value": "Earlier 'entropy-difference diagnostic' match was a verbal association and is overturned; no re-entry"
+      }
+    },
+    {
+      "id": "000208",
+      "tier": "A",
+      "title": "Fourier growth of polynomials, from stability conditions",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000208-polynomial-fourier-growth",
+      "stop": "G3",
+      "verdict": "Out of scope; retain only as a reverse noise-injection stress-test parameter",
+      "correction": "Earlier use as a forward quantitative baseline overturned",
+      "G1": {
+        "status": "pass",
+        "evidence": "d^2 constant, Lean formalization with the same constants, code computing the coil of arrows"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent across polynomials and circuits"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "rho = 1/(11 d^2) is the threshold at which structure is smoothed to the same distribution as random XOR, i.e. Delta -> 0; V_diag aims to detect Delta > 0, the opposite direction"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "Fourier growth of polynomials, from stability conditions",
+        "null_model": "Fourier growth of polynomials / circuits under noisy inputs; rho = 1/(11 d^2) makes a noisy polynomial distributed exactly like random XOR",
+        "conflict_with_M1_M4": "M2+M4 conflict: that threshold describes structure being smoothed to the random distribution, i.e. Delta -> 0, whereas M aims to detect Delta > 0; adding noise until indistinguishability only disables V_diag",
+        "verdict": "Out of scope — opposite direction",
+        "reentry_or_value": "Earlier forward-baseline use overturned; retained only as a parameter for a reverse stress test of whether V_diag decays as lambda = m n Delta under injected noise"
+      }
+    },
+    {
+      "id": "000187",
+      "tier": "A",
+      "title": "A worst-case to average-case reduction for 3SUM",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000187-3sum-worst-to-average",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "",
+      "G1": {
+        "status": "pass",
+        "evidence": "n^{2-eps/6} reduction with explicit eps/6 loss; full Lean proof"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Both parts of the reduction agree"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Explicitly depends on worst-case 3SUM staying near n^2; if the worst case falls to about n^1.83 the bound becomes trivial; no quantitative interface with V_diag"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "A worst-case to average-case reduction for 3SUM",
+        "null_model": "Worst-case to average-case reduction for 3SUM, n^{2-eps/6}, relying on worst-case 3SUM staying near n^2",
+        "conflict_with_M1_M4": "M4 + unproved assumption conflict: M involves no integer triple sums; Alman and Vassilevska Williams announced a faster algorithm, so if the worst case falls to about n^1.83 the bound becomes trivial",
+        "verdict": "Out of scope — mechanism not isomorphic, unproved assumption",
+        "reentry_or_value": "No re-entry"
+      }
+    },
+    {
+      "id": "000141",
+      "tier": "A",
+      "title": "A simple algorithm for all tractable finite-domain constraint satisfaction problems",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000141-simple-tractable-csp-algorithm",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "",
+      "G1": {
+        "status": "pass",
+        "evidence": "14-page proof plus Lean correctness proof including the time bound"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent with the independent proofs by Peng and Wu"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Authors state 'As a solver, our algorithm is not practical': the bound on k is about 13 million for three-bit constraints, time n^{O(k)}"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "A simple algorithm for all tractable finite-domain constraint satisfaction problems",
+        "null_model": "Dichotomy algorithm for finite-domain CSP by repeatedly deleting partial solutions refuted by Gaussian elimination, time n^{O(k)} with k around 13 million",
+        "conflict_with_M1_M4": "M4 conflict: M is not a constraint-satisfaction problem but categorical count fitting; even if formalized as CSP, the bound on k makes the algorithm unusable",
+        "verdict": "Out of scope — mechanism not isomorphic, non-constructive",
+        "reentry_or_value": "No re-entry"
+      }
+    },
+    {
+      "id": "000131",
+      "tier": "A",
+      "title": "The black-box hypothesis is false under standard assumptions",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000131-black-box-hypothesis-false",
+      "stop": "PASS",
+      "verdict": "Clears all four gates: theoretical backing for gate 4 (argumentation only)",
+      "correction": "",
+      "G1": {
+        "status": "pass",
+        "evidence": "Counterexample construction and theorem with complete proof, explicitly limited to a running-time saving"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Construction and property tests agree"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Provides theoretical backing for gate 4: reading the circuit and querying it are not equivalent; substantive for the fourth-gate argument"
+      },
+      "G4": {
+        "status": "pass",
+        "evidence": "Boundary stated explicitly: contrived property, decidable in polynomial queries with unlimited time; no overclaim"
+      }
+    },
+    {
+      "id": "000059",
+      "tier": "A",
+      "title": "Making one LWE instance look like many",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000059-lwe-kem-from-one-instance",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "Earlier relevance rationale overturned",
+      "G1": {
+        "status": "pass",
+        "evidence": "2^35/p reduction, three parameter sets, full Lean proof plus code numerical checks"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent across reduction steps"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Shuffle, pad and mix reuses one instance to disguise it in a cryptographic reduction; V_diag pools aligned residuals to accumulate one shared misspecification. Only surface similarity; 35-bit loss and 160 kB keys, no gain in Delta"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "Making one LWE instance look like many",
+        "null_model": "LWE secrets as shuffles of one fixed list; shuffle, pad and mix reuses a single instance, 2^35/p reduction",
+        "conflict_with_M1_M4": "M4 conflict: shuffle-pad-mix disguises one instance to create indistinguishability in a reduction; V_diag pools aligned residuals to accumulate one shared misspecification and make it detectable. Opposite direction; 35-bit loss and 160 kB keys, no gain in Delta",
+        "verdict": "Out of scope — mechanism not isomorphic",
+        "reentry_or_value": "Earlier relevance rationale overturned; no re-entry"
+      }
+    },
+    {
+      "id": "000060",
+      "tier": "A",
+      "title": "A quantum search-to-decision reduction for decoding without the quadratic loss",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000060-quantum-decoding-search-to-decision",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "",
+      "G1": {
+        "status": "pass",
+        "evidence": "1/eps instead of 1/eps^2; concrete 2^240/2^80 -> 2^145 bound; full Lean proof"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Reduction, example and black-box lower bound agree"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Requires a single reversible quantum circuit and decoding hardness against arbitrary-width quantum circuits; no interface with classical count auditing"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "A quantum search-to-decision reduction for decoding without the quadratic loss",
+        "null_model": "Quantum coherent execution of a reversible distinguisher, reducing search-to-decision from 1/eps^2 to 1/eps; requires a single reversible circuit and decoding hardness against arbitrary-width quantum circuits",
+        "conflict_with_M1_M4": "M4 conflict: M is a classical byte-count audit with no quantum circuit or reversible distinguisher; also needs about 2 log2(1/eps) spare checks, incompatible with a fixed n=57 sample",
+        "verdict": "Out of scope — mechanism not isomorphic",
+        "reentry_or_value": "No re-entry"
+      }
+    },
+    {
+      "id": "000095",
+      "tier": "A",
+      "title": "Fast quantum collision finding needs memory",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000095-quantum-collisions-need-memory",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "",
+      "G1": {
+        "status": "pass",
+        "evidence": "T^2 S >= N^{1-o(1)} for every quantum algorithm; all five trade-offs proved in Lean plus code for realistic sizes"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Optimal trade-offs consistent across related collision problems"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Time-memory trade-off matters for collision search, but V_diag audits the byte distribution of 57 already-known keys, not collision finding; no gain for denoising"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "Fast quantum collision finding needs memory",
+        "null_model": "Time-memory trade-off T^2 S >= N^{1-o(1)} for quantum collision finding against a random-function black box",
+        "conflict_with_M1_M4": "M1+M4 conflict: M's 57 private keys are already-known weak-PRNG outputs and the task is distribution fitting, not collision search; the authors note SHA-2/SHA-3 built from invertible parts fall outside the black-box theorem, and a weak PRNG further does",
+        "verdict": "Out of scope — mechanism not isomorphic",
+        "reentry_or_value": "No re-entry"
+      }
+    },
+    {
+      "id": "000090",
+      "tier": "A",
+      "title": "Which public-key designs get broken",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000090-broken-pke-designs",
+      "stop": "G2",
+      "verdict": "Out of scope; borrow only the form of stepwise empirical counting",
+      "correction": "Earlier claim that it could be cited directly as an empirical audit example is withdrawn",
+      "G1": {
+        "status": "pass",
+        "evidence": "125 competition submissions plus 478 ePrint schemes; 57% vs 7%, 24% vs 6%; designs.csv and Lean recomputation of counts"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Classification was done by language models that had seen the schemes and their fates; overruling trapdoor cases changes the rates to 45% vs 10%; 2026 blind check inconclusive; generic designs are not independent (over half lattice-based). This is the batch/post-selection failure mode of gate 2 in real data"
+      },
+      "G3": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "000082",
+      "tier": "A",
+      "title": "Key agreement from a hash, if the eavesdropper has no room to sort",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000082-key-agreement-vs-small-memory",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "",
+      "G1": {
+        "status": "pass",
+        "evidence": "Rigorous proof of advantage at most N^{-(log N)/6} against eavesdroppers with memory below N^0.99"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Classical and quantum bounds agree"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "No interface with V_diag; a memory lower bound does not correspond to any diagnostic statistic"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "Key agreement from a hash, if the eavesdropper has no room to sort",
+        "null_model": "Key agreement from a hash against an eavesdropper with memory below N^0.99 and a read-only transcript; advantage at most N^{-(log N)/6}",
+        "conflict_with_M1_M4": "M4 conflict: M involves no two-party protocol or adversary memory bound; no diagnostic statistic corresponds to a memory lower bound",
+        "verdict": "Out of scope — mechanism not isomorphic",
+        "reentry_or_value": "No re-entry"
+      }
+    },
+    {
+      "id": "000211",
+      "tier": "A",
+      "title": "Partition rank is linear in analytic rank",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000211-partition-rank-vs-analytic-rank",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "",
+      "G1": {
+        "status": "pass",
+        "evidence": "Bias q^{-r} implies a sum of at most C r products; complete proof; conjecture independently proved by Chen and Ye"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent over general finite fields"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "C = (2k)^{2k}, already 17 million at k=4; authors state the theorem is about growth and not constants; no efficient solver, cannot serve as a locator"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "Partition rank is linear in analytic rank",
+        "null_model": "Bias q^{-r} of a multilinear form implies a sum of at most C r products, with C = (2k)^{2k}",
+        "conflict_with_M1_M4": "M4 conflict: M's deviation is a single-byte marginal vector q' - q, not the analytic rank of a k-linear form; C = (2k)^{2k} already reaches 17 million at k=4, and the authors state the theorem is about growth and not constants",
+        "verdict": "Out of scope — mechanism not isomorphic, non-constructive",
+        "reentry_or_value": "No re-entry"
+      }
+    },
+    {
+      "id": "000199",
+      "tier": "A",
+      "title": "The Ajtai–Linial coin flip is optimal",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000199-ajtai-linial-optimal",
+      "stop": "G3",
+      "verdict": "Out of scope",
+      "correction": "",
+      "G1": {
+        "status": "pass",
+        "evidence": "O(n/log^2 n) optimality; full Lean proof"
+      },
+      "G2": {
+        "status": "pass",
+        "evidence": "Consistent across one-round and multi-round settings"
+      },
+      "G3": {
+        "status": "pass",
+        "evidence": "Constants are enormous: log n must exceed ten million before the bound falls below n; mismatched with m=32 batches, and V_diag already has design-effect correction plus direct AUC=1.00 evidence under 30% interfering sparse tests"
+      },
+      "G4": {
+        "status": "not_reached",
+        "evidence": ""
+      },
+      "g4_addendum": {
+        "title": "The Ajtai–Linial coin flip is optimal",
+        "null_model": "Optimality of the Ajtai-Linial coin flip: O(n/log^2 n) cheaters can force an outcome 99% of the time; influence weights and Fourier terms",
+        "conflict_with_M1_M4": "M4 + direct-evidence conflict: M's contamination question is how many aberrant tests can hijack pooled residuals, and V_diag already has a design-effect correction plus direct AUC = 1.00 evidence under 30% direction-balanced sparse interference; coin-flip budgets do not match m=32 batches, and the constant needs log n above ten million",
+        "verdict": "Out of scope — mechanism not isomorphic, stronger direct evidence exists",
+        "reentry_or_value": "No re-entry"
+      }
+    }
+  ]
+}
