@@ -149,6 +149,10 @@ generalises to the full repository.
 - This is a general research-methodology tool. It is **not** a betting, investment, or prediction service, and no dataset distributed with this package is intended as one.
 - Author is listed as `pangkeng123` (independent researcher); no institutional affiliation or email is claimed.
 
+## Distribution one-pager
+
+[`docs/ONE_PAGE_COMMUNITY.md`](docs/ONE_PAGE_COMMUNITY.md) is a short entry point for open-science and research-methodology communities, with a 30-second runnable hook and the primary case-study links pointing into this repository. The academic two-language summary remains in [`docs/ONE_PAGE_EN.md`](docs/ONE_PAGE_EN.md).
+
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff) and [`docs/PAPER_OUTLINE.md`](docs/PAPER_OUTLINE.md). A DOI will be added if the accompanying method manuscript is published.
