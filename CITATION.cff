@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Pangkeng Denoising: Four-Gate Null-Misspecification Control under Multiple Testing"
+type: software
+version: 0.1.0
+date-released: 2026-12-25
+license: MIT
+authors:
+  - name: "pangkeng123"
+    affiliation: "Independent researcher"
+repository-code: "https://github.com/pangkeng123/pangkeng-denoising"
+keywords:
+  - multiple testing
+  - null misspecification
+  - pre-submission self-check
+  - reproducibility
+  - research methodology
+abstract: >-
+  A four-gate framework (BH FDR control, out-of-sample replication, effect-size
+  threshold, and mechanism-based null check) that separates genuine signals from
+  random noise and systematic null-misspecification artifacts, with an author-side
+  pre-submission self-check and a deterministic six-pack artifact benchmark.
