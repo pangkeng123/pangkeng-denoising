@@ -1,5 +1,7 @@
 # Pangkeng Denoising
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25738545.svg)](https://doi.org/10.5281/zenodo.25738545)
+
 **Four-Gate Null-Misspecification Control under Multiple Testing**
 
 A lightweight, dependency-free Python reference implementation of a four-gate screening framework that separates **genuine signals**, **random noise**, and **systematic null-misspecification artifacts** before a manuscript is submitted.
@@ -155,7 +157,7 @@ generalises to the full repository.
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) and [`docs/PAPER_OUTLINE.md`](docs/PAPER_OUTLINE.md). A DOI will be added if the accompanying method manuscript is published.
+See [`CITATION.cff`](CITATION.cff) and [`docs/PAPER_OUTLINE.md`](docs/PAPER_OUTLINE.md). Archived on Zenodo. Cite the concept DOI [10.5281/zenodo.25738545](https://doi.org/10.5281/zenodo.25738545), which always resolves to the latest version.
 
 ## License
 
