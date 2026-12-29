@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 title: "Pangkeng Denoising: Four-Gate Null-Misspecification Control under Multiple Testing"
 type: software
-version: 0.1.0
-date-released: 2026-12-25
+version: 0.1.1
+date-released: 2026-12-29
 license: MIT
 authors:
   - name: "pangkeng123"
