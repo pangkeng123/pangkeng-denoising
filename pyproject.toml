@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pangkeng-denoising"
-version = "0.1.0"
+version = "0.1.1"
 description = "Four-gate null-misspecification control under multiple testing (Pangkeng Denoising)"
 readme = "README.md"
 requires-python = ">=3.10"
