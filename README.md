@@ -38,7 +38,7 @@ Verdicts are deliberately conservative:
 ## Installation
 
 ```bash
-pip install -e .
+pip install pangkeng-denoising
 ```
 
 Python 3.10+, standard library only.
